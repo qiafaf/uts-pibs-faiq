@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mahasiswa – Faiq Muhammad</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Profil Mahasiswa</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><button class="nav-btn active" data-section="biodata">Biodata</button></li>
+      <li><button class="nav-btn" data-section="pendidikan">Pendidikan</button></li>
+      <li><button class="nav-btn" data-section="pengalaman">Pengalaman</button></li>
+      <li><button class="nav-btn" data-section="keahlian">Keahlian</button></li>
+    </ul>
+  </nav>
+
+  <section id="content" class="fade"></section>
+
+  <aside>
+    <h3>Hobi & Kontak</h3>
+    <p><strong>Hobi:</strong><br>Otomotive, Cars, Tech, Basketball</p>
+    <hr>
+    <p><strong>Twitter:</strong> @learnwithfaiq</p>
+    <p><strong>Instagram:</strong> @qiafaf</p>
+    <p><strong>GitHub:</strong> github.com/qiafaf</p>
+  </aside>
+
+  <footer>
+    <p>&copy; 2025 Faiq Muhammad | Universitas Pembangunan Jaya</p>
+    <p>Dirancang sebagaimana ketentuan UTS PIBS</p>
+  </footer>
+
+  <script>
+    const content = {
+      biodata: `
+        <h2>Biodata</h2>
+        <div class="bio">
+          <img src="images/foto-faiq.jpg" alt="Faiq Muhammad" class="avatar" />
+          <div class="bio-text">
+            <p><strong>Nama:</strong> Faiq Muhammad</p>
+            <p><strong>NIM:</strong> 2024081006</p>
+            <p><strong>Program Studi:</strong> Sistem Informasi</p>
+            <p><strong>Agama:</strong> Islam</p>
+            <p><strong>Tanggal Lahir:</strong> 16 Juli 2005</p>
+            <p><strong>Tempat Lahir:</strong> Jakarta Selatan</p>
+            <p><strong>Email:</strong> faiq.muhammad@upj.ac.id</p>
+          </div>
+        </div>
+      `,
+      pendidikan: `
+        <h2>Pendidikan</h2>
+        <ul>
+          <li>2024–Sekarang: S1 Sistem Informasi, Universitas Pembangunan Jaya</li>
+          <li>2020–2023: SMAS Waskito Tangerang Selatan (IPA)</li>
+          <li>2017–2020: SMP Pesat Bogor</li>
+          <li>2011–2017: SD Al-Fath Cirendeu</li>
+        </ul>
+      `,
+      pengalaman: `
+        <h2>Pengalaman</h2>
+        <ul>
+          <li>Mentor - PRIMA 2025</li>
+          <li>Sponsorship - GIDHUB 2025</li>
+          <li>Mentor Pembekalan Microsoft 365 - SYNTAX 2025 </li>
+          <li>Mentor Python - SIF 2025 </li>
+          <li>Divisi Acara - COMSIT 2025 </li>
+          <li>Divisi Acara - DISCUSSIF 2025 </li>
+          <li>Divisi Kewirausahaan - HIMASIF 2024/2025 </li>
+          <li>Divisi Acara - CONCORDIA 2025 </li>
+          <li>Chief Technology Officer - BONE 2024 </li>
+          <li>Field - UPJ STUDENT AMBASSADOR 2024 </li>
+        </ul>
+      `,
+      keahlian: `
+        <h2>Keahlian</h2>
+        <div class="skills">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+          <span>Bootstrap</span><span>Figma</span><span>GitHub</span>
+          <span>UI/UX Design</span>
+        </div>
+      `
+    };
+
+    const region = document.getElementById('content');
+    const buttons = document.querySelectorAll('.nav-btn');
+
+    function show(section) {
+      region.classList.remove('fade');
+      void region.offsetWidth;
+      region.classList.add('fade');
+      region.innerHTML = content[section];
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        show(btn.dataset.section);
+      });
+    });
+
+    // tampilkan default biodata
+    show('biodata');
+  </script>
+</body>
+</html>
